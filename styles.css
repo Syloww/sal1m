@@ -1299,6 +1299,92 @@ body.is-loading {
     line-height: 1.6;
 }
 
+/* Trust / logos */
+.trust-section {
+    padding: 120px 0 10px;
+    background: transparent;
+    overflow: hidden;
+}
+
+.logo-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.logo-track {
+    display: flex;
+    width: max-content;
+    animation: logo-marquee 36s linear infinite;
+}
+
+.logo-marquee:hover .logo-track {
+    animation-play-state: paused;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 96px;
+    padding-right: 96px;
+}
+
+.logo-slot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 88px;
+    min-width: 160px;
+}
+
+.logo-slot img {
+    height: 84px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+}
+
+.logo-slot--invite span {
+    color: #b4b4b4;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+@keyframes logo-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        row-gap: 28px;
+    }
+
+    .logo-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .logo-group {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding-right: 0;
+    }
+}
+
 /* Contact Section */
 .contact-section {
     padding: 150px 60px;
@@ -1702,6 +1788,29 @@ body.is-loading {
     
     .corner-icons {
         display: none;
+    }
+
+    .trust-section {
+        padding: 80px 0 0;
+    }
+
+    .logo-group {
+        gap: 56px;
+        padding-right: 56px;
+    }
+
+    .logo-slot {
+        height: 64px;
+        min-width: 120px;
+    }
+
+    .logo-slot img {
+        height: 64px;
+        max-width: 170px;
+    }
+
+    .logo-slot--invite span {
+        font-size: 16px;
     }
     
     .portfolio-filters {

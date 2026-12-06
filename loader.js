@@ -212,6 +212,8 @@ document.addEventListener('DOMContentLoaded', () => {
         initPortfolio();
     }
 
+    initTrustLogos();
+
     const hash = window.location.hash;
     if (hash && hash.length > 1) {
         const target = document.getElementById(hash.slice(1));
@@ -223,6 +225,47 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+
+function initTrustLogos() {
+    const track = document.getElementById('logoTrack');
+    if (!track) return;
+
+    const logos = [
+        { src: 'assets/img/crm.png', alt: 'Centre de réadaptation de Mulhouse' },
+        { src: 'assets/img/cotesushi.avif', alt: 'Côte Sushi' },
+        { text: 'Pourquoi pas vous ?' }
+    ];
+
+    const group = document.createElement('div');
+    group.className = 'logo-group';
+
+    for (let cycle = 0; cycle < 5; cycle++) {
+        logos.forEach((logo) => {
+            const slot = document.createElement('div');
+            slot.className = 'logo-slot';
+
+            if (logo.text) {
+                slot.classList.add('logo-slot--invite');
+                const label = document.createElement('span');
+                label.textContent = logo.text;
+                slot.appendChild(label);
+            } else {
+                const img = document.createElement('img');
+                img.src = logo.src;
+                img.alt = logo.alt;
+                img.draggable = false;
+                slot.appendChild(img);
+            }
+
+            group.appendChild(slot);
+        });
+    }
+
+    const clone = group.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(group);
+    track.appendChild(clone);
+}
 
 // Base de données des projets
 const projects = [
