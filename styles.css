@@ -1234,14 +1234,6 @@ body.is-loading {
     pointer-events: none;
 }
 
-.timeline-item:nth-child(odd) {
-    flex-direction: row;
-}
-
-.timeline-item:nth-child(even) {
-    flex-direction: row-reverse;
-}
-
 .timeline-year {
     flex: 0 0 200px;
     font-size: 24px;
